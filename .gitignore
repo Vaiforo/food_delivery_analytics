@@ -1,0 +1,9 @@
+TASK.md
+PROGRESS.md
+.venv/
+venv/
+/__pycache__/
+
+# Raw data
+data/raw/*.csv
+data/raw/*.zip
