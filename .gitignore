@@ -4,6 +4,7 @@ PROGRESS.md
 venv/
 /__pycache__/
 .env
+conflicts.txt
 
 # Raw data
 data/raw/*.csv
