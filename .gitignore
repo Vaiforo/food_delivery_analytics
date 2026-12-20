@@ -3,6 +3,7 @@ PROGRESS.md
 .venv/
 venv/
 /__pycache__/
+.env
 
 # Raw data
 data/raw/*.csv
