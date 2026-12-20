@@ -9,3 +9,9 @@ conflicts.txt
 # Raw data
 data/raw/*.csv
 data/raw/*.zip
+
+# dbt
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+dbt/.user.yml

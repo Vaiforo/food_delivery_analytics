@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: mart_orders
+    description: "Аналитическая витрина заказов"
+
+    columns:
+      - name: order_id
+        description: "Уникальный идентификатор заказа"
+        data_tests:
+          - unique
+          - not_null
+
+      - name: created_at
+        description: "Время создания заказа"
+        data_tests:
+          - not_null
+
+      - name: is_open
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+                quote: false
