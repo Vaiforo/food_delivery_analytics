@@ -5,6 +5,7 @@ from contextlib import closing
 from collections import Counter
 
 from airflow.sdk import dag, task
+from airflow.exceptions import AirflowSkipException
 import pendulum
 
 
@@ -42,7 +43,13 @@ def replay_events():
         with closing(get_pg_connection()) as conn:
             with conn.cursor() as cur:
                 cur.execute("""
-                    SELECT next_event_at
+                    SELECT
+                        next_event_at,
+                        EXISTS (
+                            SELECT 1
+                            FROM replay_source
+                            WHERE event_at >= next_event_at
+                        ) AS has_more_events
                     FROM replay_state
                     WHERE id = 1
                 """)
@@ -50,6 +57,9 @@ def replay_events():
 
         if row is None:
             raise RuntimeError("Контрольная точка отсутствует")
+
+        if not row[1]:
+            raise AirflowSkipException("Архив полностью обработан")
 
         checkpoint = row[0].isoformat()
         print(f"Контрольная точка: {checkpoint}")

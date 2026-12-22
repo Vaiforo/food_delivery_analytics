@@ -2,7 +2,7 @@ TASK.md
 PROGRESS.md
 .venv/
 venv/
-/__pycache__/
+__pycache__
 .env
 conflicts.txt
 
