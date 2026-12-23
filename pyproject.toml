@@ -1,0 +1,12 @@
+[project]
+name = "food-delivery-analytics"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = [
+    "apache-airflow>=3.4.1",
+    "clickhouse-connect>=1.14.0",
+    "psycopg2>=2.9.13",
+    "psycopg[binary]>=3.3.10",
+    "python-dotenv>=1.2.4",
+    "sqlalchemy>=2.1.10",
+]

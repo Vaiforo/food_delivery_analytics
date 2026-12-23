@@ -1,0 +1,11 @@
+name: food_delivery
+version: "1.0.0"
+config-version: 2
+
+profile: food_delivery
+
+model-paths: ["models"]
+
+models:
+  food_delivery:
+    +materialized: view

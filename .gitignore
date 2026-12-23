@@ -2,8 +2,16 @@ TASK.md
 PROGRESS.md
 .venv/
 venv/
-/__pycache__/
+__pycache__
+.env
+conflicts.txt
 
 # Raw data
 data/raw/*.csv
 data/raw/*.zip
+
+# dbt
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+dbt/.user.yml
