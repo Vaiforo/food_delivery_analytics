@@ -74,9 +74,11 @@ docker compose exec superset superset fab create-admin
 docker compose exec superset superset init
 ```
 
-В [Superset](http://localhost:8088) подключим ClickHouse. Укажем хост `clickhouse`, порт `8123`, базу `analytics`, логин и пароль из `.env`. Добавим датасеты [mart_orders](dbt/models/mart_orders.sql) и [mart_hourly_orders](dbt/models/mart_hourly_orders.sql). Дашборды соберём вручную.
+Войдём в [Superset](http://localhost:8088) под созданным пользователем. В разделе **Dashboards** нажмём **Import** и выберем [архив с дашбордами](superset/dashboards.zip). Распаковывать его не нужно. Если Superset запросит пароль для ClickHouse, введём значение `CLICKHOUSE_PASSWORD` из `.env`.
 
-На обоих дашбордах настроим фильтры по району и дате оформления. Время будем хранить в UTC, а дату и час определим по местному времени Шанхая.
+Вместе с дашбордами импортируем подключение к ClickHouse (`clickhouse:8123`, база `analytics`, пользователь `analytics`), датасеты [mart_orders](dbt/models/mart_orders.sql) и [mart_hourly_orders](dbt/models/mart_hourly_orders.sql), графики и фильтры. Данных заказов в архиве нет, их загрузим на этапе подготовки данных.
+
+Откроем оба дашборда и проверим, что графики загружаются. Отберём заказы по району и дате оформления. Время будем хранить в UTC, а дату и час определим по местному времени Шанхая.
 
 ### Спрос и нагрузка
 
